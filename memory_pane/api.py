@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 from .journal import TARGETS, Journal, compare, read_entries
 from .recorder import memories_dir
 
-VERSION = "0.1.3"
+VERSION = "0.1.4"
 router = APIRouter()
 
 
