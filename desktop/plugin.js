@@ -9,29 +9,29 @@ var css = `
 .hmp button{cursor:pointer;border:1px solid transparent;background:transparent;border-radius:4px;padding:2px 7px;font-size:12px;color:var(--hmp-muted)}
 .hmp button:hover:not(:disabled){background:var(--hmp-hover);color:var(--ui-text-primary,#242424)}.hmp button:disabled{opacity:.5;cursor:default}
 .hmp button.primary{border-color:var(--hmp-line);background:var(--ui-surface-background,#fff);color:var(--ui-text-primary,#242424)}
-.hmp button.danger{color:var(--ui-error-foreground,#c03434)}
+.hmp button.danger{color:var(--ui-diff-remove-foreground,#c03434)}
 .hmp :focus-visible{outline:2px solid var(--ui-text-primary,#242424);outline-offset:1px}
 .hmp section{padding:12px 14px;border-bottom:1px solid var(--hmp-line)}.hmp section:last-child{border-bottom:0}
 .hmp h2{font-size:12px;font-weight:600;margin:0;text-transform:uppercase;letter-spacing:.04em;color:var(--hmp-muted)}
 .hmp .head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .hmp .muted{color:var(--hmp-muted)}.hmp .small{font-size:11px}.hmp p{margin:0}
 .hmp .change{padding:8px 0;border-top:1px solid color-mix(in srgb,var(--hmp-line) 60%,transparent)}.hmp .change:first-of-type{border-top:0}
-.hmp .meta{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--hmp-muted);margin-bottom:2px}
-.hmp .kind{font-weight:600}.hmp .kind.added{color:var(--ui-success-foreground,#278344)}.hmp .kind.removed{color:var(--ui-error-foreground,#c03434)}.hmp .kind.edited{color:var(--ui-accent,#3b6fd8)}
+.hmp .meta{display:flex;align-items:center;flex-wrap:wrap;gap:0 6px;font-size:11px;color:var(--hmp-muted);margin-bottom:2px}.hmp .meta>*{white-space:nowrap}
+.hmp .kind{font-weight:600}.hmp .kind.added{color:var(--ui-diff-add-foreground,#278344)}.hmp .kind.removed{color:var(--ui-diff-remove-foreground,#c03434)}.hmp .kind.edited{color:var(--ui-accent,#3b6fd8)}
 .hmp .text{white-space:pre-wrap;overflow-wrap:anywhere}.hmp .was{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--hmp-muted);text-decoration:line-through;font-size:12px;margin-top:2px}
 .hmp .gone{color:var(--hmp-muted);text-decoration:line-through}
 .hmp .actions{display:flex;gap:2px;margin:3px 0 0 -7px;flex-wrap:wrap;align-items:center}
 .hmp .group{margin-top:10px}.hmp .group:first-of-type{margin-top:0}
 .hmp .grouphead{display:flex;align-items:center;gap:8px;margin-bottom:4px;min-width:0}.hmp .grouphead strong{font-weight:600;white-space:nowrap}
-.hmp .meter{flex:1;min-width:24px;height:3px;border-radius:2px;background:var(--hmp-hover);overflow:hidden}.hmp .meter span{display:block;height:100%;background:var(--hmp-muted)}.hmp .meter.full span{background:var(--ui-error-foreground,#c03434)}
+.hmp .meter{flex:1;min-width:24px;height:3px;border-radius:2px;background:var(--hmp-hover);overflow:hidden}.hmp .meter span{display:block;height:100%;background:var(--hmp-muted)}.hmp .meter.full span{background:var(--ui-diff-remove-foreground,#c03434)}
 .hmp .count{font-size:11px;color:var(--hmp-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .hmp .entry{position:relative;padding:6px 8px 6px 12px;margin:0 -8px 0 -12px;border-radius:4px}.hmp .entry:hover{background:var(--hmp-hover)}
 .hmp .entry.fresh::before{content:'';position:absolute;left:4px;top:13px;width:4px;height:4px;border-radius:50%;background:var(--ui-accent,#3b6fd8)}
 .hmp .tools{position:absolute;right:4px;top:3px;display:flex;gap:2px;align-items:center;padding:1px;border-radius:5px;background:var(--ui-surface-background,#fff);box-shadow:0 0 0 1px var(--hmp-line);opacity:0}.hmp .entry:hover .tools,.hmp .entry:focus-within .tools,.hmp .tools.open{opacity:1}
 .hmp textarea{width:100%;min-height:64px;resize:vertical;padding:6px 8px;border:1px solid var(--hmp-line);border-radius:4px;background:var(--ui-surface-background,#fff);line-height:1.45}
-.hmp .notice{padding:8px 14px;font-size:12px;border-bottom:1px solid var(--hmp-line);background:var(--hmp-hover)}.hmp .notice.error{color:var(--ui-error-foreground,#c03434)}
+.hmp .notice{padding:8px 14px;font-size:12px;border-bottom:1px solid var(--hmp-line);background:var(--hmp-hover)}.hmp .notice.error{color:var(--ui-diff-remove-foreground,#c03434)}
 .hmp .empty{color:var(--hmp-muted);font-size:12px;padding:2px 0}
-.hmp .err{color:var(--ui-error-foreground,#c03434);font-size:12px;margin-top:4px}
+.hmp .err{color:var(--ui-diff-remove-foreground,#c03434);font-size:12px;margin-top:4px}
 @container (max-width:260px){.hmp section{padding:10px}.hmp .grouphead{flex-wrap:wrap;gap:2px 6px}.hmp .meter{flex-basis:100%;order:3}.hmp .count{margin-left:auto}.hmp .tools{position:static;opacity:1;box-shadow:none;background:transparent;margin:2px 0 0 -7px}}
 `;
 var PLUGIN_ID = "hermes-memory-pane";
