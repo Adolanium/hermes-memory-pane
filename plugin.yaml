@@ -1,5 +1,5 @@
 name: hermes-memory-pane
-version: 0.1.2
+version: 0.1.3
 description: See what Hermes remembered in the focused chat, and edit or undo it from a Desktop pane.
 author: Adolanium
 license: MIT
