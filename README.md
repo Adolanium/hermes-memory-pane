@@ -11,7 +11,7 @@
   A Hermes Desktop pane for the built-in memory. Everything Hermes saves, updates or forgets in the chat you are looking at appears beside it, live.
   Edit an entry, delete it, or undo what the agent did, without leaving the conversation.
 
-  <sub>POWERED BY <a href="https://github.com/NousResearch/hermes-agent">HERMES AGENT</a> &nbsp;·&nbsp; COMMUNITY PLUGIN &nbsp;·&nbsp; VERSION 0.1.0</sub>
+  <sub>POWERED BY <a href="https://github.com/NousResearch/hermes-agent">HERMES AGENT</a> &nbsp;·&nbsp; COMMUNITY PLUGIN &nbsp;·&nbsp; VERSION 0.1.1</sub>
 
   <br /><br />
 
@@ -27,7 +27,7 @@ Memory Pane is a community-built plugin for [Hermes Agent](https://github.com/No
 
 Two small halves do the work. A `tool_execution` middleware notes what each `memory` call changed and which chat made it. The Desktop pane shows those changes for the focused chat, next to everything in memory.
 
-![The Memory pane beside a chat in Hermes Desktop: Hermes remembered three facts, then updated one](assets/memory-pane.png)
+![The Memory pane in the right sidebar of the redesigned Hermes Desktop: this chat remembered, updated and forgot entries, above everything in memory](assets/memory-pane.png)
 
 ## Memory you can see
 
@@ -43,6 +43,7 @@ Two small halves do the work. A `tool_execution` middleware notes what each `mem
 - Hermes loads memory into the system prompt when a chat starts. Your fixes apply to new chats, and the pane says so after each one. Tell the current chat if it needs to know now.
 - The recorder never changes, delays or retries a `memory` call. If memory can't be read, the call runs as usual and nothing is recorded.
 - The pane polls every 4 seconds and follows whichever chat you focus.
+- It reads well in both the redesigned and the classic Desktop, and in narrow windows. Its wording follows the shell: the redesign says agent where classic says profile.
 - Recorded changes are kept for 90 days.
 
 ## Make it yours
@@ -53,13 +54,13 @@ Two small halves do the work. A `tool_execution` middleware notes what each `mem
 hermes plugins install Adolanium/hermes-memory-pane --enable
 ```
 
-Restart Hermes. Then turn on **Memory** in **Capabilities → Plugins** and open it on the right (**Ctrl+J**), or run **Open memory pane** from the command palette.
+Restart Hermes. Then turn on **Memory** in **Hermes Market → Plugins** (**Capabilities → Plugins** in the classic interface) and open the right sidebar, or run **Open memory pane** from the command palette.
 
 Memory Pane needs Hermes Agent 0.22.2 or later, with Hermes Desktop.
 
 ### Profiles
 
-The agent half records per profile. Install and enable it in every profile you want to follow:
+The agent half records per profile (an agent in the redesigned interface). Install and enable it in every profile you want to follow:
 
 ```sh
 hermes -p <profile> plugins install Adolanium/hermes-memory-pane --enable
@@ -86,6 +87,7 @@ memory tool call  →  read MEMORY.md / USER.md before and after  →  changes.s
 | Hermes Agent | Desktop | Status |
 | --- | --- | --- |
 | 0.22.2 (minimum) | Windows 11 | Tested by hand in the app |
+| 0.23.6 (main, December 2026) | macOS, redesigned and classic interface | Tested live in the app |
 
 ## Limits
 
@@ -93,6 +95,7 @@ memory tool call  →  read MEMORY.md / USER.md before and after  →  changes.s
 - A call that replaces one entry shows as **Updated**. When one call changes several entries, an old and a new entry pair up only if their text is similar; otherwise they show as **Forgot** plus **Remembered**.
 - Edits made outside Hermes, such as in a text editor, show in **All memory** but not in **This chat**.
 - Changes made before the plugin was enabled are not in **This chat**.
+- With `memory.write_approval` on, the agent's `memory` call only stages the write, and the approved write lands later where no plugin can see it. Approved entries show in **All memory** but not under **This chat** until Hermes adds a hook for applied memory writes ([#1](https://github.com/Adolanium/hermes-memory-pane/issues/1)).
 - The pane reads the backend Desktop is connected to. A chat that belongs to another profile's backend shows after you switch to it.
 - The plugin writes through `tools.memory_tool.load_on_disk_store`, a Hermes internal, so it shares the agent's lock and limits. A Hermes release that moves it needs a plugin update.
 
