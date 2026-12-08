@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 from .journal import TARGETS, Journal, compare, read_entries
 from .recorder import memories_dir
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 router = APIRouter()
 
 
@@ -43,6 +43,7 @@ def state(session=""):
     changes = Journal().session(session) if session else []
     for change in changes:
         change["current"] = bool(change["after"]) and change["after"] in entries[change["target"]]
+        change["restored"] = change["kind"] == "removed" and change["before"] in entries[change["target"]]
     return {"version": VERSION, "targets": targets, "changes": changes}
 
 
@@ -85,5 +86,7 @@ def revert(request: RevertRequest):
     if change["kind"] == "added":
         return apply(request.session, lambda store: store.remove(target, after, matched_entry=after))
     if change["kind"] == "removed":
+        if before in current:
+            raise HTTPException(status_code=409, detail="This entry is already back in memory.")
         return apply(request.session, lambda store: store.add(target, before))
     return apply(request.session, lambda store: store.replace(target, after, before, matched_entry=after))
